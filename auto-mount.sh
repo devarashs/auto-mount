@@ -103,7 +103,7 @@ mount_drive() {
     fi
 
     # Attempt to mount the drive
-    if sudo mount "$device" "$mount_point"; then
+    if sudo mount -o nosuid,nodev "$device" "$mount_point"; then
         print_color $GREEN "Successfully mounted $device to $mount_point"
 
         # Try to open the folder in file manager
@@ -135,7 +135,7 @@ mount_drive() {
                 print_color $YELLOW "Running ntfsfix on $device..."
                 if sudo ntfsfix "$device"; then
                     print_color $GREEN "ntfsfix completed. Trying to mount again..."
-                    if sudo mount "$device" "$mount_point"; then
+                    if sudo mount -o nosuid,nodev "$device" "$mount_point"; then
                         print_color $GREEN "Successfully mounted $device to $mount_point after fix!"
                         if command -v xdg-open &> /dev/null; then
                             xdg-open "$mount_point" &
